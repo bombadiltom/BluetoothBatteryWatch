@@ -87,3 +87,7 @@ Signing is automatic. Xcode registers the App ID `de.idiotentruppe.batterywatch`
 2. **App record.** In [App Store Connect](https://appstoreconnect.apple.com) → Apps, create a new macOS app with the bundle ID `de.idiotentruppe.batterywatch`. Fill it in from [`AppStore/`](AppStore/README.md): listing copy, App Privacy answers, review notes and screenshots. Apple can't create the record from a build, so this one stays manual.
 
 Without an Xcode account, for example in CI, set `ASC_KEY_ID`, `ASC_ISSUER_ID` and, if the `.p8` isn't in `~/.appstoreconnect/private_keys/`, `ASC_KEY_PATH` to an App Store Connect API key. Cloud signing needs the key's **Admin** role.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
