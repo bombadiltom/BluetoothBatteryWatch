@@ -101,6 +101,7 @@ if [[ "$MODE" == --app-store* ]]; then
     CODE_SIGN_IDENTITY="Apple Development" \
     CODE_SIGN_ENTITLEMENTS="$APP_NAME/AppStore.entitlements" \
     CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) APP_STORE' \
     2>&1 | grep -E "error|warning: |ARCHIVE" || true
   [[ -d "$ARCHIVE" ]] || die "archive failed (is Xcode signed in to team $TEAM_ID under Settings → Accounts?)"
 

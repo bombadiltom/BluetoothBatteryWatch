@@ -78,6 +78,19 @@ struct MenuContentView: View {
                 Button("Quit") { NSApp.terminate(nil) }
             }
             .controlSize(.small)
+
+            // Not in the Mac App Store build: guideline 3.1.1 rejects links to payment outside
+            // in-app purchase, tips included. release.sh sets APP_STORE for that build.
+            #if !APP_STORE
+            HStack(spacing: 12) {
+                Text("Like the app?")
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Link("Buy Me a Coffee", destination: URL(string: "https://buymeacoffee.com/idiotentruppe")!)
+                Link("PayPal", destination: URL(string: "https://paypal.me/idiotentruppe")!)
+            }
+            .font(.caption)
+            #endif
         }
         .padding(14)
         .frame(width: 300)
